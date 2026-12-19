@@ -11,12 +11,20 @@
 const char* kVertexShader="SimpleShader.vertex.glsl";
 const char* kFragmentShader="SimpleShader.fragment.glsl";
 
+const float kFieldOfView = 60.0f;
+const float kOrthoHalfHeight = 1.155f;
+const float kNearPlane = 0.1f;
+const float kFarPlane = 100.0f;
+const float kCameraStep = 0.1f;
+
 
 Window::Window(const char * title, int width, int height){
     title_ = title;
     width_ = width;
     height_ = height;
     last_time_ = 0;
+    perspective_ = true;
+    model_ = &kdron_;
 }
 
 void Window::Initialize(int major_gl_version, int minor_gl_version){
@@ -33,8 +41,7 @@ void Window::Initialize(int major_gl_version, int minor_gl_version){
     view_matrix_.Translate(0, 0, -2);
     SetViewMatrix();
 
-    projection_matrix_ = Mat4::CreatePerspectiveProjectionMatrix(60, (float)width_/(float)height_, 0.1f, 100.0f);
-    SetProjectionMatrix();
+    UpdateProjectionMatrix();
 
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LESS);
@@ -95,6 +102,7 @@ void Window::InitGlewOrDie(){
 
 void Window::InitModels(){
     cube_.Initialize();
+    kdron_.Initialize();
 }
 
 void Window::InitPrograms(){
@@ -113,11 +121,28 @@ void Window::SetProjectionMatrix() const{
 
 
 
+void Window::UpdateProjectionMatrix(){
+    float aspect_ratio = (float)width_/(float)height_;
+    if (perspective_)
+        projection_matrix_ = Mat4::CreatePerspectiveProjectionMatrix(
+            kFieldOfView, aspect_ratio, kNearPlane, kFarPlane);
+    else
+        projection_matrix_ = Mat4::CreateOrthoProjectionMatrix(
+            -kOrthoHalfHeight * aspect_ratio, kOrthoHalfHeight * aspect_ratio,
+            -kOrthoHalfHeight, kOrthoHalfHeight, kNearPlane, kFarPlane);
+    SetProjectionMatrix();
+}
+
+void Window::MoveCamera(float delta_z){
+    view_matrix_.Translate(0, 0, delta_z);
+    SetViewMatrix();
+}
+
 void Window::Resize(int new_width, int new_height){
+    if (new_width == 0 || new_height == 0) return;
     width_ = new_width;
     height_ = new_height;
-    projection_matrix_ = Mat4::CreatePerspectiveProjectionMatrix(60, (float)width_/(float)height_, 0.1f, 100.0f);
-    SetProjectionMatrix();
+    UpdateProjectionMatrix();
     glViewport(0, 0, width_, height_);
 }
 
@@ -128,39 +153,63 @@ void Window::KeyEvent(int key, int /*scancode*/, int action, int /*mods*/){
                 glfwSetWindowShouldClose(window_, GLFW_TRUE);
             break;
             case GLFW_KEY_LEFT:
-                if(cube_.IsAnimated()){
-                    cube_.SlowDownY();
+                if(model_->IsAnimated()){
+                    model_->SlowDownY();
                 }
                 else {
-                    cube_.Left();
+                    model_->Left();
                 }
             break;
             case GLFW_KEY_RIGHT:
-                if(cube_.IsAnimated()){
-                    cube_.SpeedUpY();
+                if(model_->IsAnimated()){
+                    model_->SpeedUpY();
                 }
                 else {
-                    cube_.Right();
+                    model_->Right();
                 }
             break;
             case GLFW_KEY_DOWN:
-                if(cube_.IsAnimated()){
-                    cube_.SlowDownX();
+                if(model_->IsAnimated()){
+                    model_->SlowDownX();
                 }
                 else {
-                    cube_.Down();
+                    model_->Down();
                 }
             break;
             case GLFW_KEY_UP:
-                if(cube_.IsAnimated()){
-                    cube_.SpeedUpX();
+                if(model_->IsAnimated()){
+                    model_->SpeedUpX();
                 }
                 else {
-                    cube_.Up();
+                    model_->Up();
                 }
+            break;
+            case GLFW_KEY_PAGE_UP:
+            case GLFW_KEY_KP_9:
+                MoveCamera(kCameraStep);
+            break;
+            case GLFW_KEY_PAGE_DOWN:
+            case GLFW_KEY_KP_3:
+                MoveCamera(-kCameraStep);
+            break;
+            case GLFW_KEY_HOME:
+            case GLFW_KEY_KP_7:
+                perspective_ = true;
+                UpdateProjectionMatrix();
+            break;
+            case GLFW_KEY_END:
+            case GLFW_KEY_KP_1:
+                perspective_ = false;
+                UpdateProjectionMatrix();
+            break;
+            case GLFW_KEY_ENTER:
+            case GLFW_KEY_KP_ENTER:
+                if (model_ == &kdron_) model_ = &cube_;
+                else model_ = &kdron_;
             break;
             case GLFW_KEY_SPACE:
               cube_.ToggleAnimated();
+              kdron_.ToggleAnimated();
             break;
             default:
             break;
@@ -169,36 +218,44 @@ void Window::KeyEvent(int key, int /*scancode*/, int action, int /*mods*/){
     else if(action == GLFW_REPEAT){
         switch (key){
             case GLFW_KEY_LEFT:
-                if(cube_.IsAnimated()){
-                    cube_.SlowDownY();
+                if(model_->IsAnimated()){
+                    model_->SlowDownY();
                 }
                 else {
-                    cube_.Left();
+                    model_->Left();
                 }
             break;
             case GLFW_KEY_RIGHT:
-                if(cube_.IsAnimated()){
-                    cube_.SpeedUpY();
+                if(model_->IsAnimated()){
+                    model_->SpeedUpY();
                 }
                 else {
-                    cube_.Right();
+                    model_->Right();
                 }
             break;
             case GLFW_KEY_DOWN:
-                if(cube_.IsAnimated()){
-                    cube_.SlowDownX();
+                if(model_->IsAnimated()){
+                    model_->SlowDownX();
                 }
                 else {
-                    cube_.Down();
+                    model_->Down();
                 }
             break;
             case GLFW_KEY_UP:
-                if(cube_.IsAnimated()){
-                    cube_.SpeedUpX();
+                if(model_->IsAnimated()){
+                    model_->SpeedUpX();
                 }
                 else {
-                    cube_.Up();
+                    model_->Up();
                 }
+            break;
+            case GLFW_KEY_PAGE_UP:
+            case GLFW_KEY_KP_9:
+                MoveCamera(kCameraStep);
+            break;
+            case GLFW_KEY_PAGE_DOWN:
+            case GLFW_KEY_KP_3:
+                MoveCamera(-kCameraStep);
             break;
             default:
             break;
@@ -211,10 +268,10 @@ void Window::Run(void){
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         clock_t now = clock();
         if (last_time_ == 0) last_time_ = now;
-        cube_.Move((float)(now - last_time_) / CLOCKS_PER_SEC);
+        model_->Move((float)(now - last_time_) / CLOCKS_PER_SEC);
         last_time_ = now;
 
-        cube_.Draw(program_);
+        model_->Draw(program_);
         glfwSwapBuffers(window_);
         glfwPollEvents();
     }

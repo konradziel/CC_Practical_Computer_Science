@@ -1,12 +1,12 @@
 # depslib dependency file v1.0
-1797676457 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\matma.cpp
+1797678574 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\matma.cpp
 	"matma.h"
 	<cmath>
 	<iostream>
 
-1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\matma.h
+1797678143 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\matma.h
 
-1797676837 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\cube.cpp
+1797677784 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\cube.cpp
 	<GL/glew.h>
 	<iostream>
 	"cube.h"
@@ -35,7 +35,7 @@
 1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\indexmodel.h
 	<GL/glew.h>
 
-1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\movablemodel.h
+1797678574 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\movablemodel.h
 	"matma.h"
 
 1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\modelprogram.h
@@ -109,20 +109,33 @@
 	<GL/glew.h>
 	<GLFW/glfw3.h>
 
-1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\window.h
+1797678574 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\window.h
 	<cstring>
 	<ctime>
 	<GL/glew.h>
 	<GLFW/glfw3.h>
 	"cube.h"
+	"kdron.h"
 	"cameraprogram.h"
 	"matma.h"
 
-1797677707 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\window.cpp
+1797679511 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\window.cpp
 	"window.h"
 	<iostream>
 	<cstdlib>
 	<GL/glew.h>
 	<GLFW/glfw3.h>
 	"glerror.h"
+
+1797678574 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\kdron.h
+	<GL/glew.h>
+	"indexmodel.h"
+	"movablemodel.h"
+	"modelprogram.h"
+	"matma.h"
+
+1797678574 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\kdron.cpp
+	<GL/glew.h>
+	"kdron.h"
+	"vertices.h"
 

@@ -116,6 +116,22 @@ Mat4 Mat4::CreatePerspectiveProjectionMatrix(
     return out;
 }
 
+Mat4 Mat4::CreateOrthoProjectionMatrix(
+        float left, float right,
+        float bottom, float top,
+        float near_plane, float far_plane){
+    Mat4 out;
+
+    out.matrix_[0] = 2 / (right - left);
+    out.matrix_[5] = 2 / (top - bottom);
+    out.matrix_[10] = -2 / (far_plane - near_plane);
+    out.matrix_[12] = -(right + left) / (right - left);
+    out.matrix_[13] = -(top + bottom) / (top - bottom);
+    out.matrix_[14] = -(far_plane + near_plane) / (far_plane - near_plane);
+
+    return out;
+}
+
 Mat4::Mat4(float val){
     for(int i=0; i<16; i++){
         matrix_[i]=val;

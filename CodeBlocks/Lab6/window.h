@@ -9,6 +9,7 @@
 #include <GLFW/glfw3.h>
 
 #include "cube.h"
+#include "kdron.h"
 #include "cameraprogram.h"
 #include "matma.h"
 
@@ -27,16 +28,21 @@ class Window{
     GLFWwindow* window_;
 
     Cube cube_;
+    KDron kdron_;
+    MovableModel* model_;
     ModelProgram program_;
     clock_t last_time_;
 
     Mat4 view_matrix_;
     Mat4 projection_matrix_;
+    bool perspective_;
 
     void InitModels();
     void InitPrograms();
     void SetViewMatrix() const;
     void SetProjectionMatrix() const;
+    void UpdateProjectionMatrix();
+    void MoveCamera(float delta_z);
 
     void InitGlfwOrDie(int major_gl_version,
                        int minor_gl_version);
