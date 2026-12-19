@@ -1,0 +1,128 @@
+# depslib dependency file v1.0
+1797676457 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\matma.cpp
+	"matma.h"
+	<cmath>
+	<iostream>
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\matma.h
+
+1797676837 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\cube.cpp
+	<GL/glew.h>
+	<iostream>
+	"cube.h"
+	"vertices.h"
+
+1797676992 c:\libs\glew\include\gl\glew.h
+	<cstddef>
+	<cstdint>
+	<stddef.h>
+	<stdint.h>
+	<stddef.h>
+	<inttypes.h>
+	<stdint.h>
+	<inttypes.h>
+	<Availability.h>
+	<OpenGL/glu.h>
+	<GL/glu.h>
+
+1797677510 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\cube.h
+	<GL/glew.h>
+	"indexmodel.h"
+	"movablemodel.h"
+	"modelprogram.h"
+	"matma.h"
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\indexmodel.h
+	<GL/glew.h>
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\movablemodel.h
+	"matma.h"
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\modelprogram.h
+	"cameraprogram.h"
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\cameraprogram.h
+	<GL/glew.h>
+	"baseprogram.h"
+	"matma.h"
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\baseprogram.h
+	<GL/glew.h>
+	"matma.h"
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\vertices.h
+
+1797676457 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\glerror.cpp
+	"glerror.h"
+	<iostream>
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\glerror.h
+	<GL/glew.h>
+
+1797676457 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\indexmodel.cpp
+	"indexmodel.h"
+
+1797676457 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\modelprogram.cpp
+	"modelprogram.h"
+
+1797676457 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\baseprogram.cpp
+	"baseprogram.h"
+	<GL/glew.h>
+	<GLFW/glfw3.h>
+	<iostream>
+	<fstream>
+	<cstring>
+	<cstdlib>
+
+1797677116 c:\libs\glfw\include\glfw\glfw3.h
+	<stddef.h>
+	<stdint.h>
+	<vulkan/vulkan.h>
+	<GLES/gl.h>
+	<GLES/glext.h>
+	<GLES2/gl2.h>
+	<GLES2/gl2ext.h>
+	<GLES3/gl3.h>
+	<GLES2/gl2ext.h>
+	<GLES3/gl31.h>
+	<GLES2/gl2ext.h>
+	<GLES3/gl32.h>
+	<GLES2/gl2ext.h>
+	<OpenGL/gl3.h>
+	<OpenGL/gl3ext.h>
+	<GL/glcorearb.h>
+	<GL/glext.h>
+	<OpenGL/glu.h>
+	<GL/glu.h>
+	<OpenGL/gl.h>
+	<GL/gl.h>
+	<GL/glext.h>
+
+1797676457 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\cameraprogram.cpp
+	<iostream>
+	"cameraprogram.h"
+	<GLFW/glfw3.h>
+
+1797676459 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\main.cpp
+	"window.h"
+	<iostream>
+	<GL/glew.h>
+	<GLFW/glfw3.h>
+
+1797676457 c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\window.h
+	<cstring>
+	<ctime>
+	<GL/glew.h>
+	<GLFW/glfw3.h>
+	"cube.h"
+	"cameraprogram.h"
+	"matma.h"
+
+1797677707 source:c:\dane\studia\cc_practical_computer_science\codeblocks\lab6\window.cpp
+	"window.h"
+	<iostream>
+	<cstdlib>
+	<GL/glew.h>
+	<GLFW/glfw3.h>
+	"glerror.h"
+
